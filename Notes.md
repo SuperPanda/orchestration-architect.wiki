@@ -1,4 +1,4 @@
-# Notes - Drafts
+# Drafts
 ## Definitions
 ```
 # Terminology
