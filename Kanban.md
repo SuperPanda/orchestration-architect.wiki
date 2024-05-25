@@ -11,9 +11,8 @@
 ## Project: Orchestration Architect (Version 0.8.0)
 ### State of Development
 #### Active Development
-##### Bootstrap Workspace Playbook
-###### Task: **OA_TASK_001_BOOTSTRAP_PLAYBOOK**
-
+##### Task: Bootstrap Workspace Playbook **001_BOOTSTRAP_PLAYBOOK**
+###### Task Description
 The task is to Establish the playbooks/Meta/Bootstrap_Workspace.yml playbook in the '0.8.0-seed' codespace.
 
 The playbook will perform the bootstrap operations on the bootstrap workspace.
@@ -23,11 +22,9 @@ The purpose of the bootstrap playbook is to convert a seeded workspace into a pr
 The playbook is required to:
 - Bootstrap the workspace /tmp/orchestration_architect/0.8.0/bootstrap_workspace/ from a detached clone of 0.8.0-seed to bootstrap 0.8.0-pristine
 
-###### Additional Information
-
 The Bootstrap Workspace playbook is call post-execution of playbooks/Meta/Trigger_Bootstrap_Workspace.yml
 
-Related Tasks:
+###### Related Tasks
 - **002_PRISTINE_PATCH**: The Bootstrap Playbook Task (**001_BOOTSTRAP_PLAYBOOK**) is needed to transform the workspace so patch can be generated against the post-execution workspace.
 
 ##### Task: Patch Pristine Playbook **002_PRISTINE_PATCH**
