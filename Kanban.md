@@ -11,7 +11,7 @@
 ## Project: Orchestration Architect (Version 0.8.0)
 ### State of Development
 #### Active Development
-##### Task: Bootstrap Workspace Playbook **001_Bootstrap_Playbook**
+##### Task: Bootstrap Workspace Playbook **001_BOOTSTRAP_PLAYBOOK**
 Complete the playbooks/Meta/Bootstrap_Workspace.yml playbook in the '0.8.0-seed' workspace.
 The playbook is required to:
 - bootstrap the bootstrap workspace /tmp/orchestration_architect/0.8.0/bootstrap_workspace/ from a detached clone of 0.8.0-seed to bootstrap 0.8.0-pristine
