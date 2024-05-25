@@ -17,7 +17,7 @@ Create a playboks/Meta/Bootstrap_Workspace.yml in the '0.8.0-seed' codespace.
 This should bootstrap a bootstrap workspace from 0.8.0-seed to bootstrap 0.8.0-pristine.
 
 ##### Task: Patch Pristine Playbook **002_PRISTINE_PATCH**
-Create a playbook (playbooks/Codespace_Pipeline/Patch_Pristine.yml) Codespace Pipeline collection to generate
+Create a playbook (playbooks/Code_Pipeline/Patch_Pristine.yml) Codespace Pipeline collection to generate
 a patch, such that:
 - The patch is generated from a diff.
 - The diff compares the latest commiit on 0.8.0-pristine branch against the bootstrap workspace
