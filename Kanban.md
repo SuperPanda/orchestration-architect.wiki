@@ -12,13 +12,14 @@
 ### State of Development
 #### Active Development
 ##### Task: Bootstrap Workspace Playbook **001_Bootstrap_Playbook**
-Complete the Bootstrap_Workspace.yml
-Create a playboks/Meta/Bootstrap_Workspace.yml in the '0.8.0-seed' codespace.
-This should bootstrap a bootstrap workspace from 0.8.0-seed to bootstrap 0.8.0-pristine.
+Complete the playbooks/Meta/Bootstrap_Workspace.yml playbook in the '0.8.0-seed' workspace.
+The playbook is required to:
+- bootstrap the bootstrap workspace /tmp/orchestration_architect/0.8.0/bootstrap_workspace/ from a detached clone of 0.8.0-seed to bootstrap 0.8.0-pristine
+Additional Context:
+- The Bootstrap Workspace playbook is called by playbooks/Meta/Trigger_Bootstrap_Workspace.yml.
 
 ##### Task: Patch Pristine Playbook **002_PRISTINE_PATCH**
-Create a playbook (playbooks/Code_Pipeline/Patch_Pristine.yml) Codespace Pipeline collection to generate
-a patch, such that:
+Create a playbook (playbooks/Code_Pipeline/Patch_Pristine.yml) Code Pipeline collection to generate a patch, such that:
 - The patch is generated from a diff.
 - The diff compares the latest commiit on 0.8.0-pristine branch against the bootstrap workspace
 - This diff occurs at the end of the execution of a bootstrap playbook.
