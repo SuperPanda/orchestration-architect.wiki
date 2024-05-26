@@ -1,6 +1,6 @@
 ```
-# File: ./Kanban.md
 # Id: OA.Wiki.Kanban
+# File: ./Kanban.md
 # Title: Kanban
 # Description: Kanban for Orchestration Architect related projects
 # Repo: /srv/git/orchestration-architect.wiki.git
@@ -11,6 +11,16 @@
 ## Project: Orchestration Architect (Version 0.8.0)
 ### State of Development
 #### Active Development
+##### Task: Write User Guide for Tools **007_TERMINAL_AI**
+###### Task Description
+The task is to write a user guide for the tools provided in '0.8.0-tools'.
+These include:
+- **extract-tags** Find tags and display and save to file.
+- **explore-file**: Operations to navigate, view, copy and mark or extract regions in a file.
+- **monitor-outline**: Live Ansible YAML Outline Viewer
+- **fzf-copy-files-to-clipboard**
+- **fzf-ansible-docs** Ansible Documentation Fuzzy Finder. Use with 'execute-script'
+- **execute-script**: Instructions on calling a script, and oneshot vs repeated executions
 ##### Task: Bootstrap Workspace Playbook **001_BOOTSTRAP_PLAYBOOK**
 ###### Task Description
 The task is to Establish the playbooks/Meta/Bootstrap_Workspace.yml playbook in the '0.8.0-seed' codespace.
