@@ -21,13 +21,6 @@ These include:
 - **fzf-copy-files-to-clipboard**
 - **fzf-ansible-docs** Ansible Documentation Fuzzy Finder. Use with 'execute-script'
 - **execute-script**: Instructions on calling a script, and oneshot vs repeated executions
-##### Task: Write User Guide for Tools **007_TERMINAL_AI**
-###### Task Description
-The task is to write a simple terminal script that can be used to:
-- Setup required environment variables during execution
-- Support one-shot and repeated one-shot messages to GPT
-- Support tailing of conversations
-- Add fzf-follow-conversation
 ##### Task: Bootstrap Workspace Playbook **001_BOOTSTRAP_PLAYBOOK**
 ###### Task Description
 The task is to Establish the playbooks/Meta/Bootstrap_Workspace.yml playbook in the '0.8.0-seed' codespace.
@@ -58,3 +51,14 @@ Create a playbook (playbooks/Code_Pipeline/Patch_Pristine.yml) Code Pipeline col
 ##### Task: Migrate the Utility Playbook Collections **006_MIGRATE_UTILITIES**
 ##### Task: Integrate Miscallenous Playbook and Roles
 Add git capabilities into neovim configuration
+#### Completed Tasks
+##### Task: Initial Terminal AI Functionality **007_TERMINAL_AI**
+###### Task Description
+The task is to write a simple terminal script that can be used to:
+- Setup required environment variables during execution
+- Support one-shot and repeated one-shot messages to GPT
+- Support tailing of conversations
+- Add documentation for terminal-ai-extract
+
+Update the `terminal-ai-conversation` filename to be more accurate. 
+Update Documentation for Scripts.
