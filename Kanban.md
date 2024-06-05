@@ -27,6 +27,11 @@ Create a playbook (playbooks/Code_Pipeline/Patch_Pristine.yml) Code Pipeline col
 - The diff compares the latest commiit on 0.8.0-pristine branch against the bootstrap workspace
 - This diff occurs at the end of the execution of a bootstrap playbook.
 - The generated diff is commited as a patch on 0.8.0-pristine
+
+**Notes**:
+- Remove ```tasks/meta_role/tasks/main.yml``` as it should be generated in bootstrap.
+- Toggle the trigger bootstrap playbook to build pristine environment using Git rather than RSync
+
 ##### Task: Create Deployment Pipe for Progressive Web Application **003_PIPELINE-PWA**
 #### Backlog
 ##### Task: Validate OA001_LiveUSB and OA001_LiveUSB_Provision Playbook Collection **004_MIGRATE_LIVEUSB_BOOTSTRAP**
