@@ -11,7 +11,9 @@ The Orchestration Architect utilizes principles from category theory to ensure t
 - Bootstrap Workspace: A temporary environment created to execute the bootstrap process, transforming the seed instructions into the updated pristine state.
 
 ## Category Theory Integration and Applied Principles
-**Separate Categories**: Treat the seed and pristine branches as distinct categories. The seed branch serves merely as the start, while functorial mappings ensure transformations from the bootstrap process to the pristine state preserve structural integrity and properties. Structure-Preserving Functors: Ensure that every transformation (commit) in the seed branch maps to a corresponding transformation in the pristine state, maintaining consistency.
+**Separate Categories**: Treat the seed and pristine branches as distinct categories. The seed branch serves merely as the start, while functorial mappings ensure transformations from the bootstrap process to the pristine state preserve structural integrity and properties. 
+
+**Structure-Preserving Functors**: Ensure that every transformation (commit) in the seed branch maps to a corresponding transformation in the pristine state, maintaining consistency.
 Rationale and Benefits
 
 **Consistency**: Ensures systematic and consistent updates to the pristine state using structure-preserving transformations.
