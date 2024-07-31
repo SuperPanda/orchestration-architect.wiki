@@ -100,7 +100,25 @@ git apply /tmp/orchestration_architect/<version>/patches/bootstrap-<commit hash 
 git push origin <version>-pristine
 ```
 
-
+##### Task: Container Development Execution Environment
+```
+[active] Specify a `storage.loop_device` to be in ram `tmpfs`,
+           which will generate a block device image at the
+           `storage.loop_device.target` variable.
+[priority] Adds loop device role as part of the Storage collection.
+[priority] The base image running pacstrap base off a snapshot of the initial image.
+[backlog] The initial image is just an empty btrfs file system.
+[backlog] A snapshot is used to
+          add overlays for different functionality.
+          When the base is upgrade, the feature slices
+          are regenerated from specification, in order
+          to generate a diff to apply to the feature subvolume.
+[backlog] Add overlays for different functionality.
+          When the base is upgrade, the feature slices
+          are regenerated from specification, in order
+          to generate a diff to apply to the feature subvolume.
+[done] added support for `tmpfs` to `orchestration_architect`.`storage`.`mount`
+```
 ##### Task: Validate OA002_Hypervisor Playbook Collection **005_MIGRATE_HYPERVISOR**
 ##### Task: Migrate roles to '0.8.0-dev' **
 ##### Task: Migrate the Utility Playbook Collections **006_MIGRATE_UTILITIES**
