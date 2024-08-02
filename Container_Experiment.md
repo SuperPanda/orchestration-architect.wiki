@@ -5,7 +5,7 @@
 - **Playbook Name:** Temporary Container Experiment
 - **Version:** 0.8.1
 - **Description:**
-This playbook establishes an ephemeral storage environment using `device mapper` and `btrfs` subvolumes to manage systemd-nspawn containers. The playbook also ensures idempotency and deterministic naming conventions for loop devices, and generates the `loop_device.target` file to store the `btrfs subvolumes` used to hold the `volume pool` btrfs subvolumes, which refer the pool of storage to be used inside another system. `Storage Pool` refers the host or builder, the `Volume Pool` refers to the target system or guest container.
+This playbook establishes an ephemeral storage environment using `device mapper` and `btrfs` subvolumes to manage systemd-nspawn containers. The playbook also ensures idempotency and deterministic naming conventions for loop devices, and generates the `loop_device.target` file to store the `btrfs subvolumes` used to hold the `volume pool` btrfs subvolumes, which refer the pool of storage to be used inside another system. `Storage Pool` refers the host or builder, the `Volume Pool` refers to the target system or guest container
 
 ### Usage
 This playbook can be executed with these overridable values when running `ansible-playbook playbooks/Sandbox/Temporary_Container_Experiment.yml ...`
@@ -95,7 +95,7 @@ Import a pre-run playbook to set up the environment:
            path: "{{ container_volume_pool_mount_point }}"
            state: directory
            mode: '0700'
-       - name: Create file for volume collection block device image
+           - name: Create file for volume collection block device image
          community.general.filesize:
            path: "{{ container_volume_pool_block_device_image }}"
            size: "{{ container_base_size }}"
