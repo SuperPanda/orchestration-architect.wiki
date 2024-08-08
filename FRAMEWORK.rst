@@ -2,7 +2,14 @@
                     DOCUMENTS @ ORCHESTRATION ARCHITECT
 **********************************************************************
 
+Documentation
+-------------
+Repository: orchestration_architect.git
+Branch: 0.8.0-documents
+
+Documentation is found within the `<version>-documents` of a public mirror.
 See also: `Abstract Compositional Topology.md`
+
 
 ============================
  PART I. PROJECT FRAMEWORK
@@ -23,6 +30,25 @@ Objectives
 Project Outline
 ===============
 
+Structure
+=========
+
+// FILE STRUCTURE
+//  [roles]
+//  [playbooks]
+//  [tests]
+//  [documents]
+//  [assets]
+
+
+Code Structure
+==============
+
+// CODE STRUCTURE
+//
+//
+//
+
 
 The Orchestration Architect Repository
 ---------------------------------------
@@ -35,6 +61,23 @@ The Orchestration Architect Repository
 <version>-pristine -rebased on-> <version>-dev 
 min delta <version>-dev patch to make <version+0.1>-seed generate the <version>-pristine to
 miimise code change
+
+
+Specifications Configuration Variables
+---------------------------------------
+
+NOTE: SPECIFICATION AND CONFIGURATION IS THE CORE
+      OF THE SYSTEM. YOU MODIFY THE SPECIFICATION
+      IF NOT WORKING ON THE META COLLECTION,
+      TO EXTEND FUNCTIONALITY.
+      The specification files that are used
+      to generate the `roles`, `playbooks`,
+      `templates` etc, can be found at:
+      ```
+      $ <repo>/vars/specifications/<version>/
+        {roles,playbooks,templates}.yml
+      ```
+      On the `dev`, `seed` or `pristine` branch.
 
 
 
@@ -137,24 +180,40 @@ system regenerative components. As it is required
 // TODO ADD META DOCUMENTATION
 
 
-# Structure
+Meta Role
+==========
+Creating the 'Role', need to update ?template?
+so role can update selof. 
+....
+Bootstrap....
+Meta Role <---> Meta Template
+      - go through specification of boths and explain
+Meta Orchestrator ---> Meta Template, Meta Role, Meta Playbook....
+
+
+Meta Template
 ==============
+ Template Specification `templates.yml`: 
 
-// FILE STRUCTURE
-//  [roles]
-//  [playbooks]
-//  [tests]
-//  [documents]
-//  [assets]
+  -- Discuss Fragments, Templates, Regions, Skeletons, Specification, 
+     Fields, tags, objects (transcripts, code, text documents, role, playbooks)---
+
+Variables: Fragment Vars, Template Vars, Fragment vars
+Boundaries: Regions, Fragments, Skeleton, Sections...
+Live Update <--> Sync / data
+Fragment and Template Preprocessor
 
 
-Code Structure
+Meta Orchestrator
 ==============
+Paths, Environments, Processing, Selector Slices,
+dynamic configuration, ...
 
-// CODE STRUCTURE
-//
-//
-//
+
+
+Meta Playbook
+===========
+  
 
 
 Composition of Higher Order Systems
@@ -176,6 +235,39 @@ Composition of Higher Order Systems
 ========================
 System Planes Collection
 ========================
+
+`OAXXX` Collection (Units of Composable System Planes partitioned by regeneration.
+-------------------
+    
+`OA000` System Bootstrap, Installation or Recovery Media.
+       software dependency to generate bootstrap: pacstrap, ansible ?
+      
+
+`OA001` System Master Control Node: LiveUSB, Applications, Containers, ...
+       - OA001 Design is to provide a LUKS-encrypted persistent LiveUSB,
+         that is able to provision systems via PXE Boot Live Images,
+         and Generate Other Systems, generates secure and configurable
+         systems and stores the secrets and system user specifications.
+       - The `OA001_<Component>` Collection generates a local repository,
+         manages version control, and holding the master blueprints.
+       - The `OA001_<Component>` is used to provision `OA002` and `OA999`
+         systems. And must be able to generate `OA000` images.
+ `OA002` Live Hypervisor that runs entirely on RAM. Configured in the 
+         image used to provision the device, and lock down is restricted
+         to a guest for basic lockdown nspawn style login. `OA002`
+         should container a nested hypervisor guest. The goal is to
+         allow for iterative prototyping and testing variants.
+         System design is directed towards allowing live updates, via
+         snapshot cloning the base system, and running updates to create
+         base system' and by reapplying the playbooks and configuration,
+         such that derived system ---> derived system', via
+
+ `OA999` Work Currently Prototyped. 
+         Code Execution Environment, Runner and Build
+         Container
+         SYSTEMD NSPAWN (1))
+         QEMU (2)
+         LXC (3)
 
 Components and Usage
 ====================
@@ -232,6 +324,17 @@ Designed to run entirely on RAM and configured for image provisioning, allowing 
   - Modular system transition via major and minor updates.
 This node acts as a Master Control Node or Intermediate Mode (Restricted) but remains a portable system. It can boot anywhere, with a clean image and persistence of the write cache layer. The LiveUSB generates a PXE Boot Image, configures users, customizes images, writes to removable storage, runs bare metal install targets in QEMU, and manages relationships between live systems and snapshots using `btrfs`. It leverages `zram` for efficient file and process management.
 
+Master Control Node OR Intermediate Mode (Restricted) but portable system
+Boot anywhere, Clean Image, with persistence of write cache layer.
+- PXE Boot Image Generation
+- User Configuration
+- Image Customisation
+- Write to Removable Storage
+- Run bare metal install target (Test plymouth and grub) in qemu
+- Run system image pipeline supply composable nspawn containers with btrfs
+  for live system <-> snapshot relationships managed to
+  take advantage of copy on write efficient snapshot strategies
+- Take advantage of zram, fine control of file and process processing.                                          
 
 ----------------------
 OA002: Live Hypervisor
@@ -762,3 +865,32 @@ To programmatically address updates and extraction, define the tree with specifi
 - **Content Modifications**: Specific subsections referencing line numbers or tags
 
 
+
+Bootstrapping and System Update Process
+========================================
+
+The bootstrapping process involves changing an image and transitioning through various states from initial, base, to container. Here's a process outline:
+
+.. code-block:: text
+
+   BOOTSTRAP: Image -> Image'         # Changes an Image
+   BUILD: Image -> Container          # Builds a Container
+   SNAP: Container -> Image           # Clones reflink clone
+   SNAP(UPDATE): Image -> Image'
+
+Installation Updates Progression:
+----------------------------------
+
+.. code-block:: text
+
+   BOOTSTRAP: Image -> (Snapshot Image -> Image)
+           
+           BOOTSTRAP                                    SNAP(C')
+    init---------------------------> base ---------------------------> container---------->derived
+    |           B: (init -> base)     |                                     ^          ^        |
+    |                                 | SNAP(UPDATE(base'))                 |__________|        |
+    |                                 |                                     UPDATE               |
+
+    NOTES:
+    * Major and minor updates showcase the functional relationships between different system states.
+    * Focus on benchmarking system architecture and rapid system provisioning.
