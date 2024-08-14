@@ -1,3 +1,159 @@
+### `0.8.0-tools` Branch README
+
+#### Overview
+The `0.8.0-tools` branch contains various scripts and tools designed to support the `orchestration-architect` project. These tools facilitate a range of operations, from interacting with AI systems to managing files and automating common tasks. This branch is particularly focused on enhancing productivity and integrating AI capabilities into the development process.
+
+#### Key Tools and Scripts
+
+1. **Terminal AI Utilities**
+   - **activate-terminal-ai**: This script configures the environment variables necessary for interacting with OpenAI's API. It ensures that the necessary API keys and project IDs are loaded into the environment.
+   - **deactivate-terminal-ai**: Unsets the environment variables set by `activate-terminal-ai`, effectively cleaning up the environment.
+   - **terminal-ai**: A core script for sending messages to GPT models and logging interactions. It supports various options, including specifying output directories, input files, and running in dry-run mode.
+   - **terminal-ai-extract**: Extracts specific messages from AI conversation logs based on parameters such as the number of messages to retrieve and the path to the index file.
+   - **terminal-ai-interact-goldfish**: A script to facilitate continuous low-cost interactions with GPT models, particularly useful for ongoing, low-priority tasks.
+   - **terminal-ai-reword**: Allows users to extract and reword the last few messages from a conversation before sending them back to GPT.
+
+2. **FZF-Based Tools**
+   - **fzf-ansible-docs**: A fuzzy finder utility for quickly navigating through Ansible documentation based on specific filter types.
+   - **fzf-git-diff**: A script that uses `fzf` to interactively browse through Git history and view diffs.
+
+3. **Indexer and Extractor Tools**
+   - **terminal-ai-transcript-indexer**: This script indexes AI conversation transcripts, extracting relevant metadata like speaker, timestamps, and message IDs. It’s designed for batch processing and AI fine-tuning.
+   - **extract-tags**: A script for extracting and analyzing tagged lines within files, useful for identifying key sections of code or documentation.
+
+#### Command Examples
+
+- **Activate Terminal AI Environment**:
+  ```bash
+  source scripts/activate-terminal-ai
+  ```
+
+- **Send a One-Shot Message to GPT**:
+  ```bash
+  ./terminal-ai "Your message here"
+  ```
+
+- **Extract the Last Two Messages**:
+  ```bash
+  ./terminal-ai-extract -n 2
+  ```
+
+- **Fuzzy Find Ansible Documentation**:
+  ```bash
+  ./fzf-ansible-docs module
+  ```
+
+- **Interact with GPT Continuously (Goldfish Mode)**:
+  ```bash
+  ./terminal-ai-interact-goldfish
+  ```
+
+#### Usage
+This branch should be used for tools that facilitate interactions with AI systems, manage files, or automate development tasks. Developers working on enhancing the automation and AI integration aspects of the project should commit their changes here.
+
+#### Contributing
+When adding new tools or modifying existing ones, ensure that scripts are well-documented and follow the project's coding standards. Commit messages should be clear and descriptive to maintain a clean and understandable history of changes.
+
+### Detailed Documentation on `terminal-ai` Script
+
+---
+
+#### **Script Overview**
+The `terminal-ai` script is a command-line utility designed to facilitate interactions with OpenAI's GPT models. It allows users to send messages, receive responses, and log these interactions systematically. This tool is particularly useful for maintaining a record of conversations with AI, enabling better analysis and further use of the data.
+
+#### **Script Location**
+- Path: `./terminal-ai`
+
+#### **Main Features**
+1. **Send Messages to GPT**: The script allows users to send a message to GPT and receive a response. It supports both one-shot messages and ongoing conversations with a context maintained across interactions.
+
+2. **Logging**: All interactions are logged to a specified directory, making it easy to track and review previous conversations. The logs are stored in markdown files, categorized by date.
+
+3. **Configurable via Arguments**:
+   - **`--output-dir`**: Specifies the directory where the log file will be stored.
+   - **`--output-file`**: Specifies the name of the log file.
+   - **`--input-file`**: Allows users to attach additional content from a file to the message being sent.
+   - **`--dry-run`**: Executes the script without actually sending a message to GPT, useful for testing.
+   - **`--verbose`**: If set, the entire response from GPT, including metadata, will be outputted.
+
+4. **Metadata Extraction**: The script extracts and logs metadata from GPT responses, such as the total number of tokens used, conversation ID, and other relevant details.
+
+5. **Error Handling**: The script includes error handling for missing environment variables or incorrect usage, providing helpful error messages to guide the user.
+
+#### **Script Workflow**
+
+1. **Environment Setup**:
+   - Before the script can be used, the necessary environment variables must be set. This is typically done by sourcing the `activate-terminal-ai` script, which loads the API key and project ID required to interact with OpenAI.
+
+2. **Argument Parsing**:
+   - The script begins by parsing the command-line arguments to determine which options have been provided by the user. Based on these arguments, it configures the behavior of the script (e.g., setting the log directory, enabling verbose mode).
+
+3. **Message Preparation**:
+   - The script constructs the message to be sent to GPT. If the user has provided an input file, its contents are attached to the message.
+
+4. **Sending the Message**:
+   - The script sends the message to GPT using the OpenAI API. If `--dry-run` is enabled, the message is not sent, and a placeholder response is logged instead.
+
+5. **Receiving and Logging the Response**:
+   - The response from GPT is logged along with relevant metadata. This includes the conversation ID, token usage, and a timestamp for each message.
+
+6. **Output**:
+   - The response from GPT can be displayed directly in the terminal, and the full log is saved to the specified log file.
+
+#### **Example Usage**
+
+- **Basic One-Shot Message**:
+  ```bash
+  ./terminal-ai "What is the capital of France?"
+  ```
+
+- **With an Attached File**:
+  ```bash
+  ./terminal-ai --input-file=myfile.txt "Analyze the content of this file."
+  ```
+
+- **Verbose Output**:
+  ```bash
+  ./terminal-ai --verbose "Summarize the latest project status."
+  ```
+
+- **Dry Run (No API Call)**:
+  ```bash
+  ./terminal-ai --dry-run "This message will not be sent."
+  ```
+
+---
+
+### README Appendix on `terminal-ai`
+
+---
+
+## Appendix A: `terminal-ai` Script
+
+### Introduction
+The `terminal-ai` script is a versatile tool that enhances interaction with OpenAI's GPT models from the command line. It is an integral part of the `orchestration-architect` project, enabling developers to seamlessly integrate AI into their workflow. The script provides robust features for sending messages, managing logs, and extracting metadata, making it invaluable for projects that require detailed AI interaction records.
+
+### Usage Overview
+To use `terminal-ai`, the environment must first be set up using the `activate-terminal-ai` script, which configures the necessary API keys and project ID. Once the environment is prepared, the script can be invoked with various options to customize its behavior.
+
+### Command Line Arguments
+- **`--output-dir`**: Define the directory for storing log files. Default is `/root/artifacts/logs/terminal-ai/transcripts`.
+- **`--output-file`**: Specify the name of the log file. Defaults to the current date in RFC-3339 format.
+- **`--input-file`**: Attach a file's content to the message sent to GPT.
+- **`--dry-run`**: Execute the script without sending a message to GPT, useful for testing.
+- **`--verbose`**: Display the full response from GPT, including all metadata.
+
+### Practical Examples
+- **Standard Interaction**:
+  - `./terminal-ai "How do I implement a binary search in Python?"`
+- **With File Attachment**:
+  - `./terminal-ai --input-file=script.py "Please review the attached script for any errors."`
+- **Verbose Logging**:
+  - `./terminal-ai --verbose "Give a detailed explanation of neural networks."`
+
+### Conclusion
+The `terminal-ai` script is a powerful utility that simplifies the process of interacting with GPT models. By automating the sending, receiving, and logging of messages, it allows developers to focus on the core aspects of their project while leveraging the capabilities of AI. Whether you're sending one-shot messages or managing ongoing conversations, `terminal-ai` offers the flexibility and functionality needed to integrate AI seamlessly into your workflow.
+
 ---
 # `0.8.0-dev` Branch
 
