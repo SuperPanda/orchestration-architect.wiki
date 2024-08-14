@@ -258,8 +258,8 @@ The `0.8.0-documents` branch is primarily focused on documenting the `orchestrat
    - **2024-05-11**:
      - Content not retrieved.
 
-   - **2024-05-17**:
-     - Content not retrieved.
+   - **2024-05-17**:**
+     - Content not retrieved.**
 
    - **2024-05-20**:
      - **Pre-Meeting Notes**:
