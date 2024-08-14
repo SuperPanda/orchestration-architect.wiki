@@ -1,9 +1,14 @@
-# ORCHESTRATION ARCHITECT FRAMEWORK [Pending Review]
+# ORCHESTRATION ARCHITECT FRAMEWORK
 
 ## Introduction to Orchestration Architect
+### Note
+Don't believe anything till you see a screen capture.
 
 ### Purpose
-The Orchestration Architect framework is designed to facilitate the dynamic generation, orchestration, provisioning, and management of systems. By treating systems as composable planes, this framework leverages concepts from category theory and abstract compositional topology to create a flexible and scalable architecture that is both robust and innovative.
+The Orchestration Architect framework is designed to facilitate the dynamic generation, orchestration, provisioning, and management of systems. This framework treats systems as composable planes, leveraging concepts from category theory and abstract compositional topology to create a flexible, scalable, and robust architecture. 
+
+By minimizing reliance on third-party dependencies, the Orchestration Architect ensures that the system remains lightweight and adaptable. This approach allows for the custom implementation of core primitives, enabling the framework to address complex system challenges through systematic introspection and the application of universal properties from category theory.
+
 
 ### Objectives
 - **Minimize Third-Party Dependencies**: Focus on documenting and mastering low-level tools available by default.
@@ -48,7 +53,10 @@ These can be modified to extend functionality, especially when working on the me
 ## System Components and Collections
 
 ### Roles
-Roles are fundamental to the Orchestration Architect framework, functioning as the primary building blocks for system configuration and orchestration.
+Roles are fundamental to the Orchestration Architect framework, functioning as the primary building blocks for system configuration and orchestration. Each role encapsulates a specific function within the system, defined by minimal states such as 'absent', 'present', and 'info'. These states determine the role’s lifecycle and dictate the actions performed during system execution.
+
+Roles are composed of tasks represented by YAML files (e.g., `tasks/present.yml`), which define the necessary operations (morphisms) required to transition a role between states. Configuration variables associated with each role are managed through a structured precedence hierarchy, ensuring predictable and conflict-free system behavior.
+
 
 - **States**: Defined by minimal objects such as 'absent', 'present', and 'info' (identity) morphisms.
 - **Tasks**: Represented by YAML files (`tasks/<role_state>.yml`, e.g., `present.yml`) that define the morphisms required to transition a role between states.
@@ -82,7 +90,11 @@ Defines and manages core roles within the system. Each role is associated with s
 Specifies the templates and fragments used for generating tasks, configurations, and documents. Templates are processed through a preprocessor that handles live updates, synchronization, and boundary definitions.
 
 ### Meta Orchestrator
-Manages paths, environments, and dynamic configuration for the system. It integrates with other meta components to ensure that the system remains flexible and easily configurable.
+[NOTE TO AI: YOU ARE WRONG, CORRECT ANSEWER PERTAINS TO THE FOLLOWING] Correction: It coordinates components of the system, by taking either a specification file for a role, playbook, template, etc. and delegates the specifications to the related meta components for processing.]
+
+The Meta Orchestrator is the central management component responsible for handling paths, environments, and dynamic configurations within the Orchestration Architect framework. It ensures that the system remains adaptable and configurable by integrating with other meta components, such as Meta Roles and Meta Templates.
+
+By orchestrating these interactions, the Meta Orchestrator dynamically adjusts the system’s configuration in response to changing requirements or environments. For instance, when a new role is introduced, the Meta Orchestrator updates the necessary paths and configuration files, ensuring seamless integration with existing components. This capability is critical for maintaining system coherence and enabling rapid adaptation to new use cases.
 
 ### Meta Playbook
 Defines playbooks needed to bootstrap, modify, and manage system roles, ensuring that tasks are executed in the correct order and that system integrity is maintained.
@@ -139,7 +151,16 @@ A prototyping environment for developing and testing new components. It includes
 ## Bootstrapping and System Updates
 
 ### Process Overview
-The bootstrapping and update process for Arch-based containers is critical for maintaining system integrity while allowing for dynamic updates and enhancements. Below is the process flow and lifecycle of an Arch-based container within the Orchestration Architect framework.
+The bootstrapping and update process for Arch-based containers is essential for maintaining system integrity while enabling dynamic updates and enhancements. The Orchestration Architect framework follows a structured lifecycle to ensure that containers are consistently managed and updated.
+
+Key stages include:
+- **Bootstrap**: Initial setup, creating the base image that serves as the foundation for containers.
+- **Build**: Converting the base image into a fully functional container, ready for deployment.
+- **Snapshot**: Creating snapshots of the container's current state, allowing for quick rollbacks or updates.
+- **Snap(UPDATE)**: Applying updates to the base image to create a new version.
+- **Install**: Deploying the updated base image to containers, using overlays to manage version differences.
+
+This structured process ensures that the system can continuously evolve, applying necessary updates while preserving the integrity of existing configurations.
 
 ```plaintext
 ========================================
@@ -213,7 +234,9 @@ This process ensures that the system is continuously updated, with the ability t
 ## Advanced Topics
 
 ### Terminal AI Integration
-Terminal AI is a sister project to Orchestration Architect, focusing on integrating intelligent systems into terminal-based UIs. It ensures that API budgets are maintained and that tools remain efficient and user-friendly.
+Terminal AI, a sister project to Orchestration Architect, focuses on integrating intelligent systems within terminal-based user interfaces. This integration aims to enhance system orchestration by providing intuitive, AI-driven insights and operations directly within the terminal environment.
+
+For example, Terminal AI can assist in managing complex orchestration tasks by analyzing system states and suggesting optimizations in real-time (liar, no you don't). This capability ensures that API usage remains efficient and that tools within the Orchestration Architect framework are both powerful and user-friendly.
 
 ### Distributed Intelligence
 Orchestration Architect supports decentralized and resilient intelligence systems, allowing for flexible and scalable system management.
@@ -229,12 +252,13 @@ Inspired by fractal patterns and self-reflection, the framework is designed to b
 ## Documentation and Live Updates
 
 ### Boundary Definitions
-To ensure clarity and consistency, the documentation uses specific tags:
+To ensure clarity and consistency across the Orchestration Architect framework’s documentation, specific tags are used to define boundaries within the content:
 
-- **Section Start**: `@SECTION_START: <section_name>`
-- **Section End**: `@SECTION_END: <section_name>`
-- **Open Boundary**: `@OPEN_BOUNDARY: <boundary_name>`
-- **Close Boundary**: `@CLOSE_BOUNDARY: <boundary_name>`
+- **Section Start**: `@SECTION_START: <section_name>` - Marks the beginning of a section.
+- **Section End**: `@SECTION_END: <section_name>` - Marks the end of a section.
+
+These boundary definitions are crucial for dynamic content generation, allowing the system to seamlessly update documentation sections based on live data or code changes. For instance, when a role or task is updated, the relevant documentation section can be automatically refreshed to reflect these changes, ensuring that all information remains accurate and up-to-date. [WIP]
+
 
 ### Dynamic Content Generation
 Sections of the documentation are generated dynamically based on tags and boundary definitions, enabling seamless updates and the integration of live code previews.
@@ -242,7 +266,27 @@ Sections of the documentation are generated dynamically based on tags and bounda
 ---
 
 ## Integration with Git and Btrfs
+## Integration with Git and Btrfs
 
+### Git Workflow Integration
+1. **Central Git Repository**: Set up your live USB as the central repository using a bare Git setup. This repository serves as the single source of truth for all configurations and code within the Orchestration Architect framework.
+2. **Local Repository on System**: Clone this central repository to your local system for development. By leveraging Btrfs subvolumes, you can efficiently manage different branches and snapshots, ensuring that your working environment remains consistent with the central repository. Or preferably worktrees.
+3. **GitHub Mirroring**: Establish a post-update hook in your bare repository to automatically push changes to GitHub whenever you push to the live USB. This ensures that all changes are mirrored to a remote location for backup and collaboration. Also, when using the code, take ownership of it, host your repository. :)
+
+### Btrfs Subvolumes for Repositories [Needs Refining]
+Btrfs subvolumes are used to manage your repositories and overlay file systems. This approach allows for efficient branching and versioning, particularly when working with `systemd-nspawn` or similar containerization tools.
+
+1. **Create a Btrfs Subvolume for Your Git Repository**:
+   ```bash
+   btrfs subvolume create /mnt/btrfs/orchestration_architect_repo
+   ```
+
+2. **Overlay the Subvolume to a Web Server**:
+   ```bash
+   mount -o subvol=orchestration_architect_repo /dev/sdX1 /var/www/git
+   ```
+
+3. **Run a CGI Git Web Server**: Configure `gitweb` or similar tools to serve your repository over HTTP, allowing easy access and interaction with the repository’s content.
 ### Git Workflow Integration
 1. **Central Git Repository**: Use your live USB as the central repository with a bare Git setup.
 2. **Local Repository on System**: Clone this repository to your local system where you do development.
