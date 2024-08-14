@@ -190,6 +190,9 @@ Processes:
 4. **Snap(UPDATE) Process:** Apply updates to the base image, creating a new version of the image that can be deployed.
 5. **Install Process:** Install the updated base image to create or update a container, using overlays to manage differences between versions.
 ```
+NOTES:
+* Major and minor updates showcase the functional relationships between different system states.
+* Focus on benchmarking system architecture and rapid system provisioning.
 
 ### Installation Updates Progression
 
