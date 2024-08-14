@@ -29,13 +29,18 @@ The `0.8.0-sandbox` branch is a development and experimental environment designe
 - **Automation and Testing**: Emphasis is placed on automating the setup and testing processes within the sandbox environment. The included scripts and playbooks are designed to streamline these tasks, reducing manual effort and ensuring consistency across different environments.
 
 ## Usage
+
 This branch is intended for developers who want to experiment with new features, configurations, or theoretical concepts within a controlled environment. It provides the necessary tools and documentation to set up and manage sandboxed workspaces, making it an ideal place for testing and prototyping.
 
 ## Contributing
+
 When contributing to this branch, ensure that all experiments and changes are well-documented and that any new concepts or configurations are tested within the sandbox before being considered for integration into the main project. Contributions should align with the theoretical framework discussed in the draft documents, particularly in relation to category theory and its applications.
+
 ---
+
 # `0.8.0-seed` Branch README
 ## Overview
+
 The `0.8.0-seed` branch serves as the foundation for setting up the `orchestration-architect` environment. It includes key playbooks and configuration files designed to bootstrap the workspace, orchestrate roles, and set up the environment. This branch is essential for initializing the core components of the project, providing the necessary context and specifications to get the system up and running.
 
 ## Key Components
@@ -70,10 +75,13 @@ This branch is intended for setting up the foundational environment and context 
 
 ## Contributing
 When contributing to this branch, ensure that all playbooks and configuration files are well-documented and follow the project's standards. Pay close attention to the environment setup processes, as they are critical for the successful operation of the orchestrator.
+
 ---
+
 # `0.8.0-tools` Branch README
 
 ## Overview
+
 The `0.8.0-tools` branch contains various scripts and tools designed to support the `orchestration-architect` project. These tools facilitate a range of operations, from interacting with AI systems to managing files and automating common tasks. This branch is particularly focused on enhancing productivity and integrating AI capabilities into the development process.
 
 ## Key Tools and Scripts
@@ -128,13 +136,17 @@ This branch should be used for tools that facilitate interactions with AI system
 When adding new tools or modifying existing ones, ensure that scripts are well-documented and follow the project's coding standards. Commit messages should be clear and descriptive to maintain a clean and understandable history of changes.
 
 ## Detailed Documentation on `terminal-ai` Script
+
 ### **Script Overview**
+
 The `terminal-ai` script is a command-line utility designed to facilitate interactions with OpenAI's GPT models. It allows users to send messages, receive responses, and log these interactions systematically. This tool is particularly useful for maintaining a record of conversations with AI, enabling better analysis and further use of the data.
 
 ### **Script Location**
-- Path: `./terminal-ai`
+
+Path: `./terminal-ai`
 
 ### **Main Features**
+
 1. **Send Messages to GPT**: The script allows users to send a message to GPT and receive a response. It supports both one-shot messages and ongoing conversations with a context maintained across interactions.
 
 2. **Logging**: All interactions are logged to a specified directory, making it easy to track and review previous conversations. The logs are stored in markdown files, categorized by date.
@@ -217,8 +229,11 @@ To use `terminal-ai`, the environment must first be set up using the `activate-t
 
 ### Conclusion
 The `terminal-ai` script is a powerful utility that simplifies the process of interacting with GPT models. By automating the sending, receiving, and logging of messages, it allows developers to focus on the core aspects of their project while leveraging the capabilities of AI. Whether you're sending one-shot messages or managing ongoing conversations, `terminal-ai` offers the flexibility and functionality needed to integrate AI seamlessly into your workflow.
+
 ---
+
 # `0.8.0-dev` Branch
+
 ## Overview
 
 The `0.8.0-dev` branch is a development-focused branch within the `orchestration-architect` project. This branch serves as a sandbox for ongoing experiments, new feature development, and system enhancements. It is intended for testing and prototyping various components before they are stabilized and merged into other branches.
@@ -257,6 +272,7 @@ This branch is intended for development purposes. Developers working on new feat
 When contributing to this branch, ensure that all code is well-documented, and commit messages are clear and descriptive. This branch may contain work-in-progress (WIP) commits, so it is important to mark experimental changes as such.
 
 ---
+
 # `0.8.0-assets` Branch
 
 ## Overview
@@ -290,6 +306,7 @@ This branch should be used exclusively for storing and updating assets related t
 ## Contributing
 
 When contributing to this branch, ensure that all assets are relevant to the project and are named clearly to reflect their purpose. Follow the project’s guidelines for commits and ensure that each commit message accurately describes the changes made.
+
 ---
 
 # `0.8.0-documents` Branch README
