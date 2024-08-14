@@ -13,11 +13,16 @@
 #### Active Development
 ##### Task: Validate OA001_LiveUSB and OA001_LiveUSB_Provision Playbook Collection **004_MIGRATE_LIVEUSB_BOOTSTRAP**
 Migrate the following roles:
-- [ ] luks
-- [ ] btrfs_subvolume
-- [ ] mount
-- [ ] partition
-- [ ] storage
+- [x] luks
+- [x] btrfs_subvolume
+- [x] mount
+- [x] partition
+- [x] storage
+Extras:
+Added loop_device for file backed loop devices opened as block device  in tmpfs
+Added fstab parameter to mount, so the mount tables can be generated depending on the way the storage is accessed (inside or outside the system)
+Refactored filesystem out of the storage role itself. 
+
 
 
 **Notes**
@@ -26,8 +31,6 @@ Copy documentation so that it contains (keep it consist so it can be autogenerat
 - Configuration
 - Example Playbooks
 
-
-
 ##### Task: Support Playbook Code Generation from Specifications **009_PLAYBOOK_GENERATOR**
 ###### Task Description
 This task is to allow playbook tasks can be defined in specifications, allowing for rapid development or scaffolding.
@@ -35,7 +38,7 @@ Translating ideas to playbooks, and to reduce the need to modify templates.
 - Find the working prototype
 - Add to Meta Skeleton
 - Document Process
-- Make it so the render tasks macros work.... particularly trigger roles. So we can streamline migration efforts.
+- [x] Make it so the render tasks macros work.... particularly trigger roles. So we can streamline migration efforts.
 - Make it so it renders the playbook specifications for Executing the Orchestrator (allowing changes to the role interfaces to be easily updated or extended), as we need to migrate the existing playbooks and roles.
 - This shall be done in conjunction with the migration of pending roles and playbooks.
 
@@ -46,6 +49,8 @@ Translating ideas to playbooks, and to reduce the need to modify templates.
 ##### Task: Document Tools **008_DOCUMENT_TOOLS**
 ###### Task Description
 The task is to write a user guide for the tools provided in '0.8.0-tools'.
+Well this has changed drastically. Neovim, TerminalAI and Tooling will need to be separated. 
+Other things to include is the terminal-ai-display, terminal-ai, terminal-ai-with-file, terminal-ai-extract, terminal-ai-transcript-indexer, ... as well as the start of a toolchain for git visualisation in the terminal.
 These include:
 - **extract-tags** Find tags and display and save to file.
 - **explore-file**: Operations to navigate, view, copy and mark or extract regions in a file.
@@ -57,6 +62,7 @@ These include:
 
 **Notes**: Show use cases and how they work with screen shots
 ##### Task: Patch Pristine Playbook **002_PRISTINE_PATCH**
+Latest notes: The next release that will use a seed will be designed to use the namespaced collections structure, and will be used to package the components modularly but according to best practices with arch linux package distribution.  
 Moved to back log for now, until playbook content generation is migrated. Will build in -dev and rebase manually, since this structure is easy to rebase and reason with.
 
 Create a playbook (playbooks/Code_Pipeline/Patch_Pristine.yml) Code Pipeline collection to generate a patch, such that:
@@ -106,17 +112,15 @@ git push origin <version>-pristine
            which will generate a block device image at the
            `storage.loop_device.target` variable.
 [priority] Adds loop device role as part of the Storage collection.
-[priority] The base image running pacstrap base off a snapshot of the initial image.
-[backlog] The initial image is just an empty btrfs file system.
-[backlog] A snapshot is used to
+[todo] document the naming conventions.
+[change] The base image running pacstrap base off a snapshot of the initial image, generate the original image, and make an erofs base.
+[ready-for-proper-implement] The initial image is just an empty btrfs file system.
+[wip] A snapshot is used to
           add overlays for different functionality.
           When the base is upgrade, the feature slices
           are regenerated from specification, in order
           to generate a diff to apply to the feature subvolume.
-[backlog] Add overlays for different functionality.
-          When the base is upgrade, the feature slices
-          are regenerated from specification, in order
-          to generate a diff to apply to the feature subvolume.
+
 [done] added support for `tmpfs` to `orchestration_architect`.`storage`.`mount`
 ```
 ##### Task: Validate OA002_Hypervisor Playbook Collection **005_MIGRATE_HYPERVISOR**
