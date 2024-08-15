@@ -1,7 +1,11 @@
+[Overview](https://github.com/SuperPanda/orchestration-architect/wiki/Home)
 ## Tasks
+
 [Kanban](https://github.com/SuperPanda/orchestration-architect/wiki/Kanban)
+
 [Issues](https://github.com/SuperPanda/orchestration-architect/issues)
-[Structure](https://github.com/SuperPanda/orchestration-architect/wiki/Documentation-%E2%80%90-Development-Process-and-Structure)
+
+[Repo Structure](https://github.com/SuperPanda/orchestration-architect/wiki/Documentation-%E2%80%90-Development-Process-and-Structure)
 
 ## Sections
 
@@ -15,4 +19,5 @@
 [Grub Bootloader Assets](https://github.com/SuperPanda/orchestration-architect/wiki/Design-%E2%80%90-Grub-Bootloader-%E2%80%90-Assets)
 
 > This needs to be added to LFS and tied to assets branch.
+
 
