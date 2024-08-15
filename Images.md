@@ -1,6 +1,5 @@
 # Grub Bootloader Graphic
-## Component: Background
-
+## Component: Background (VERSION 0.8.0, GENERATION 001)
 ### Image
 ![GRUB 001](https://github.com/user-attachments/assets/223717f7-dc4c-408f-866e-a089c4c07ccc)
 
